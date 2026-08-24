@@ -7,6 +7,10 @@ class Movie
     @screenings = []
   end
 
+  def screenings_on(date)
+    screenings.select { |s| s.time.to_date == date }
+  end
+
   def add_screening(screening)
     @screenings << screening
   end

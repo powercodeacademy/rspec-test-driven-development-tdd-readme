@@ -1,3 +1,4 @@
+require 'date'
 require_relative '../lib/movie'
 require_relative '../lib/screening'
 
@@ -69,6 +70,13 @@ RSpec.describe Movie do
   end
 
   # Pending specs for students (TDD Red step)
-  pending "returns all screenings for a given date" # students implement Movie#screenings_on(date)
-  pending "can cancel a screening by time and theater" # students implement Movie#cancel_screening(time, theater)
+  it "returns all screenings for a given date" do
+    movie = Movie.new("Inception", 148)
+    today_screening = Screening.new(Time.new(2025, 9, 1, 19, 0), "Theater 1")
+    other_day_screening = Screening.new(Time.new(2025, 9, 2, 19, 0), "Theater 2")
+    movie.add_screening(today_screening)
+    movie.add_screening(other_day_screening)
+
+    expect(movie.screenings_on(Date.new(2025, 9, 1))).to eq([today_screening])
+  end
 end

@@ -12,6 +12,6 @@ RSpec.describe 'TDD Example' do
 end
 
 # Uncomment and implement this method to pass the test
-# def square(x)
-#   x * x
-# end
+def square(x)
+  x * x
+end
